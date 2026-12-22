@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>ROBOTS.md — リアルタイム版</title>
+    <link rel="icon" href="data:," />
+    <script type="module" crossorigin src="./assets/realtime-C-9iM0Af.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/realtime-BLaH-jMI.css">
+  </head>
+  <body>
+    <main id="realtime">
+      <header class="rt-top">
+        <h1>ROBOTS.md — リアルタイム版</h1>
+        <p><a href="./index.html">ターン制版へ</a> · 自動対戦・API不要</p>
+        <p><span id="rt-status" role="status"></span><span id="rt-time"></span></p>
+      </header>
+
+      <section class="rt-board" aria-label="対戦アリーナ">
+        <div class="rt-boards" role="group" aria-label="盤面の表示">
+          <button type="button" data-board-option="3d" aria-pressed="false">3D</button>
+          <button type="button" data-board-option="grid" aria-pressed="true">マス目</button>
+        </div>
+        <p id="rt-scene-note" role="status"></p>
+        <div id="rt-stage" hidden>
+          <canvas id="rt-canvas" role="img" aria-label="9×9の盤面を斜め上から見た3D表示。同じ内容を盤面の表と機体の状態欄でも読めます" aria-describedby="rt-stage-legend"></canvas>
+          <p id="rt-stage-legend">機体の色の面＝移動先の予約／色の枠と縮む輪＝照準マス／はじける破片＝命中／灰色の×＝外れ</p>
+        </div>
+        <div id="rt-grid-box">
+          <table id="rt-grid" aria-label="9×9の盤面。列がx、行がy"></table>
+          <p>青・橙＝機体（移動中は到着まで出発マス）／予＝移動先の予約／狙＝照準マス／壁＝遮蔽物</p>
+        </div>
+        <p id="rt-layout"></p>
+      </section>
+
+      <section class="rt-controls" aria-label="試合の操作">
+        <button id="rt-start" type="button" class="primary">開始</button>
+        <button id="rt-pause" type="button">一時停止</button>
+        <button id="rt-reset" type="button">最初に戻す</button>
+        <button type="button" data-speed-option="1" aria-pressed="true">速度×1</button>
+        <button type="button" data-speed-option="2" aria-pressed="false">速度×2</button>
+      </section>
+
+      <form id="rt-setup" class="rt-setup" aria-label="青機の準備" autocomplete="off">
+        <h2>青機の準備</h2>
+        <p id="rt-locked" hidden>装備を変えるには「最初に戻す」を押してください。</p>
+        <fieldset id="rt-fields">
+          <label>脚 <select id="rt-legs"></select></label>
+          <label>胴 <select id="rt-body"></select></label>
+          <label>頭脳 <select id="rt-brain"></select></label>
+          <label>二枠武器（腕と肩を占有） <select id="rt-dual"></select></label>
+          <p id="rt-dual-note" hidden>
+            二枠武器が腕と肩の両方を使っています。個別の選択はできません（「使わない」に戻すと元の選択になります）。
+          </p>
+          <label>腕の武器 <select id="rt-arm"></select></label>
+          <label>肩の武器 <select id="rt-shoulder"></select></label>
+        </fieldset>
+        <p>総重量は移動と回避だけを遅くします。実際の時間は機体欄に表示します。</p>
+        <p id="rt-enemy"></p>
+      </form>
+
+      <section class="rt-robots" aria-label="機体の状態">
+        <article id="robot-a" class="robot team-a">
+          <h2>青機</h2>
+          <div class="gauge"><span>HP</span><i class="bar hp"><b data-field="hp-bar"></b></i><span data-field="hp"></span></div>
+          <p class="detail" data-field="stats"></p>
+          <p class="detail" data-field="action"></p>
+          <p class="detail" data-field="recoil"></p>
+          <ul data-field="weapons" aria-label="青機の武器"></ul>
+        </article>
+        <article id="robot-b" class="robot team-b">
+          <h2>橙機</h2>
+          <div class="gauge"><span>HP</span><i class="bar hp"><b data-field="hp-bar"></b></i><span data-field="hp"></span></div>
+          <p class="detail" data-field="stats"></p>
+          <p class="detail" data-field="action"></p>
+          <p class="detail" data-field="recoil"></p>
+          <ul data-field="weapons" aria-label="橙機の武器"></ul>
+        </article>
+      </section>
+
+      <section class="rt-log">
+        <h2 id="rt-log-title">出来事ログ（待機の開始は省略）</h2>
+        <ol id="rt-log" role="log" aria-live="off" aria-labelledby="rt-log-title" tabindex="0"></ol>
+      </section>
+    </main>
+  </body>
+</html>
