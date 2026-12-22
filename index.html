@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>ロボアリーナ 観戦プロトタイプ</title>
+    <link rel="icon" href="data:," />
+    <script type="module" crossorigin src="./assets/index-B-6hslMZ.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-D9GaSi1A.css">
+  </head>
+  <body>
+    <main id="app">
+      <header class="top">
+        <h1>ロボアリーナ</h1>
+        <p><span id="status"></span> <span id="turn" class="turn"></span></p>
+      </header>
+
+      <section class="stage" aria-label="対戦アリーナ">
+        <canvas id="arena" role="img" aria-label="青機と橙機が戦う3Dアリーナ"></canvas>
+        <p id="notice" class="notice" role="alert" hidden></p>
+        <p id="effect" class="effect" role="status" hidden></p>
+        <div id="result" class="result" hidden>
+          <strong id="result-title"></strong>
+          <span id="result-detail"></span>
+        </div>
+      </section>
+
+      <section class="controls" aria-label="試合の操作">
+        <button id="play" type="button" class="primary"></button>
+        <button id="step" type="button">1ターン進める</button>
+        <button id="speed" type="button"></button>
+        <button id="reset" type="button">最初に戻す</button>
+        <button id="rematch" type="button" hidden>同じ条件で再戦</button>
+        <button id="change-pilot" type="button" hidden>方針だけ変えて再戦</button>
+      </section>
+
+      <section class="robots" aria-label="機体の状態">
+        <article id="robot-a" class="robot team-a">
+          <h2>青機 <span class="tag"></span></h2>
+          <div class="gauge"><span>HP</span><i class="bar hp"><b></b></i><span class="hp-text"></span></div>
+          <div class="gauge"><span>EN</span><i class="bar energy"><b></b></i><span class="energy-text"></span></div>
+          <p class="detail"></p>
+          <p class="detail pilot"></p>
+          <p class="detail loadout"></p>
+        </article>
+        <article id="robot-b" class="robot team-b">
+          <h2>橙機 <span class="tag"></span></h2>
+          <div class="gauge"><span>HP</span><i class="bar hp"><b></b></i><span class="hp-text"></span></div>
+          <div class="gauge"><span>EN</span><i class="bar energy"><b></b></i><span class="energy-text"></span></div>
+          <p class="detail"></p>
+          <p class="detail pilot">方針：標準（固定）</p>
+          <p class="detail loadout"></p>
+        </article>
+      </section>
+
+      <form id="setup" class="setup" aria-label="青機の準備" autocomplete="off">
+        <h2>青機の準備</h2>
+        <p id="pilot-hint" role="status" hidden></p>
+        <fieldset id="policy-options"><legend>方針</legend></fieldset>
+        <pre id="policy-text"></pre>
+        <fieldset id="legs-options"><legend>脚</legend></fieldset>
+        <fieldset id="armor-options"><legend>装甲</legend></fieldset>
+        <fieldset id="skill-options"><legend>スキル（2つ）</legend></fieldset>
+        <p id="setup-error" role="alert" hidden></p>
+        <p id="enemy-loadout"></p>
+      </form>
+
+      <section class="decision" aria-label="パイロットの判断">
+        <h2 id="decision-title"></h2>
+        <ul id="choices"></ul>
+      </section>
+
+      <section class="log">
+        <h2 id="log-title">行動ログ</h2>
+        <div id="replay" class="replay" role="group" aria-label="記録の再生" hidden>
+          <button id="replay-start" type="button">最初</button>
+          <button id="replay-prev" type="button">前へ</button>
+          <button id="replay-next" type="button">次へ</button>
+          <button id="replay-live" type="button">最新へ</button>
+          <p id="replay-status" role="status"></p>
+        </div>
+        <ol id="log" role="log" aria-labelledby="log-title" tabindex="0"></ol>
+      </section>
+    </main>
+  </body>
+</html>
